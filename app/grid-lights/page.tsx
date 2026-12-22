@@ -5,7 +5,8 @@ import { useState } from 'react';
 const Page = () => {
   const [order, setOrder] = useState<number[]>([]);
   const [reversing, setReversing] = useState(false);
-  const clickHandler = (e: MouseEvent, index: number) => {
+  const clickHandler = (index: number) => {
+    if (reversing || order.includes(index)) return;
     const newOrder = [...order, index];
     setOrder(newOrder);
     if (newOrder.length === 9) {
@@ -13,7 +14,7 @@ const Page = () => {
 
       let i = newOrder.length - 1;
       const interval = setInterval(() => {
-        setOrder((prev) => prev.slice(0, i));
+        setOrder((prev) => prev.slice(0, -1));
         i--;
         if (i < 0) {
           clearInterval(interval);
@@ -29,7 +30,7 @@ const Page = () => {
           <div
             key={idx}
             className="size-10 border border-black"
-            onClick={(e) => clickHandler(e, idx)}
+            onClick={() => clickHandler(idx)}
             style={{
               backgroundColor: order.includes(idx) ? 'green' : 'white',
             }}

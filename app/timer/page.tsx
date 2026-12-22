@@ -10,8 +10,9 @@ const Page = () => {
   const [timeLeft, setTimeLeft] = useState(0);
 
   const startTimer = () => {
+    if (![hours, minutes, seconds].every((n) => Number.isSafeInteger(n) && n >= 0)) return;
     const total = hours * 60 * 60 + minutes * 60 + seconds;
-    if (total > 0) {
+    if (Number.isSafeInteger(total) && total > 0) {
       setTimeLeft(total);
       setHasStarted(true);
       setRunning(true);
@@ -52,25 +53,28 @@ const Page = () => {
           className="w-10 h-10 border-red-300 border-2"
           placeholder="hours"
           type="number"
+          min={0}
           value={hours}
           disabled={hasStarted}
-          onChange={(e) => setHours(parseInt(e.target.value))}
+          onChange={(e) => setHours(Number(e.target.value))}
         />
         <input
           className="w-10 h-10 border-red-300 border-2"
           placeholder="minutes"
           type="number"
+          min={0}
           value={minutes}
           disabled={hasStarted}
-          onChange={(e) => setMinutes(parseInt(e.target.value))}
+          onChange={(e) => setMinutes(Number(e.target.value))}
         />
         <input
           className="w-10 h-10 border-red-300 border-2"
           placeholder="seconds"
           type="number"
+          min={0}
           value={seconds}
           disabled={hasStarted}
-          onChange={(e) => setSeconds(parseInt(e.target.value))}
+          onChange={(e) => setSeconds(Number(e.target.value))}
         />
       </div>
       {!hasStarted ? (
