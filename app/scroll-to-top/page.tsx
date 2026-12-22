@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 
 const App = () => {
@@ -33,6 +35,7 @@ const App = () => {
       {visible && (
         <button
           className="fixed bottom-2 right-2 size-10 rounded-2xl border-black border bg-blue-950"
+          aria-label="Scroll to top"
           onClick={handleTop}
         ></button>
       )}

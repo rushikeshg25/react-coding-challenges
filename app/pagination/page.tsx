@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 interface ProductT {
@@ -11,7 +12,6 @@ const LIMIT = 8;
 
 const Page = () => {
   const [products, setProducts] = useState<ProductT[]>([]);
-  const [paginatedProducts, setPaginatedProducts] = useState<ProductT[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
 
   const fetchAll = async () => {
@@ -20,36 +20,25 @@ const Page = () => {
     setProducts(data.products);
   };
 
-  const PaginateFn = (page: number) => {
-    setCurrentPage(page);
-    const start = (page - 1) * LIMIT;
-    const end = Math.min(start + LIMIT, products.length);
-    setPaginatedProducts(products.slice(start, end));
-  };
-
+  const start = (currentPage - 1) * LIMIT;
+  const paginatedProducts = products.slice(start, start + LIMIT);
   const totalPages = Math.ceil(products.length / LIMIT);
 
   const handlePrev = () => {
     if (currentPage > 1) {
-      PaginateFn(currentPage - 1);
+      setCurrentPage(currentPage - 1);
     }
   };
 
   const handleNext = () => {
     if (currentPage < totalPages) {
-      PaginateFn(currentPage + 1);
+      setCurrentPage(currentPage + 1);
     }
   };
 
   useEffect(() => {
     fetchAll();
   }, []);
-
-  useEffect(() => {
-    if (products.length > 0) {
-      PaginateFn(1);
-    }
-  }, [products]);
 
   return (
     <div className="flex flex-col h-screen w-screen p-5 items-center gap-5">
@@ -81,7 +70,7 @@ const Page = () => {
           {Array.from({ length: totalPages }, (_, index) => (
             <button
               key={index}
-              onClick={() => PaginateFn(index + 1)}
+              onClick={() => setCurrentPage(index + 1)}
               className={`px-3 py-1 border rounded ${
                 currentPage === index + 1
                   ? 'bg-blue-500 text-white'
@@ -114,7 +103,7 @@ export default Page;
 const Product = ({ product }: { product: ProductT }) => {
   return (
     <div className="flex flex-col gap-2 border border-black items-center justify-center p-3">
-      <img
+      <Image unoptimized width={160} height={160}
         src={product.images[0]}
         alt={product.title}
         className="w-40 h-40 object-cover"

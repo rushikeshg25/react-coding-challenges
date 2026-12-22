@@ -8,7 +8,6 @@ const Page = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedInput(input);
-      console.log('debouncedInput', debouncedInput);
     }, 2000);
     return () => {
       clearTimeout(timer);
@@ -20,7 +19,6 @@ const Page = () => {
         type="text"
         onChange={(e) => {
           setInput(e.target.value);
-          console.log(e.target.value);
         }}
         value={input}
       />

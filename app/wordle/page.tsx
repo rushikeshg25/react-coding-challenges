@@ -38,8 +38,7 @@ const Page = () => {
   };
 
   const keyDownhandler = (
-    e: React.KeyboardEvent<HTMLInputElement>,
-    index: number
+    e: React.KeyboardEvent<HTMLInputElement>
   ) => {
     if (status) return;
     if (e.key === 'Backspace' && currentWord.length > 0) {
@@ -130,7 +129,7 @@ const Page = () => {
                 }
               }}
               onChange={(e) => onchangehandler(e, index)}
-              onKeyDown={(e) => keyDownhandler(e, index)}
+              onKeyDown={(e) => keyDownhandler(e)}
               disabled={guesses.length === 6}
             />
           );

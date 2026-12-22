@@ -7,7 +7,7 @@ export default function Profile() {
     email: '',
   });
 
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Partial<typeof formData>>({});
   const [submitted, setSubmitted] = useState(false);
 
   // Store values that trigger debounce validation
@@ -44,9 +44,11 @@ export default function Profile() {
     }
 
     setErrors(newErrors);
+    return !newErrors.name && !newErrors.email;
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSubmitted(false);
     const { name, value } = e.target;
 
     setFormData((prev) => ({
@@ -60,13 +62,10 @@ export default function Profile() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    validate(formData); // Final check before submit
-    if (Object.keys(errors).length > 0) return;
-
-    console.log('Form submitted:', formData);
+    if (!validate(formData)) return;
     setSubmitted(true);
     setFormData({ name: '', email: '' }); // reset form
   };

@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useState } from 'react';
 
@@ -34,8 +35,8 @@ const Page = () => {
       <div className="grid grid-cols-4 gap-2">
         {dices.map((num, index) => {
           return (
-            <img
-              src={DICE.get(num.toString())}
+            <Image unoptimized width={80} height={80}
+              src={DICE.get(num.toString())!}
               key={index}
               alt={num.toString()}
               className="w-20 h-20"

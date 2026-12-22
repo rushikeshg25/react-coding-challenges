@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -36,7 +37,7 @@ const Page = () => {
   return (
     <div className="flex flex-col w-screen h-screen justify-center items-center gap-5">
       <h1>Carousel</h1>
-      <img src={IMAGES[currentImage]} alt={'carousel'} className="w-40 h-40" />
+      <Image unoptimized width={160} height={160} src={IMAGES[currentImage]} alt={'carousel'} className="w-40 h-40" />
       <div className="flex flex-row gap-2">
         <button
           className="border-2 border-blue-500 rounded-lg p-2"

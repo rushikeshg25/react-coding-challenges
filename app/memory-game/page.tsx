@@ -14,7 +14,7 @@ const generateArray = () => {
 };
 
 const Page = () => {
-  const [array, setArray] = useState<number[]>(generateArray());
+  const [array] = useState<number[]>(generateArray);
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
 
